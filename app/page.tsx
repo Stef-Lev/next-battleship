@@ -23,7 +23,7 @@ export default function Home() {
         </div>
         <section className={styles.modes} aria-label="Choose a game mode">
           <LinkCard href="/single" mode="dark" aboveTitle="JUST YOU & THE CPU" title="Play solo" subtitle="Set your fleet and test your strategy against the CPU." orderNumber="01" />
-          <LinkCard href="/multi" mode="light" aboveTitle="BETTER TOGETHER" title="Play a friend" subtitle="Online multiplayer is coming soon." orderNumber="02" />
+          <LinkCard href="/multi" mode="light" aboveTitle="BETTER TOGETHER" title="Play a friend" subtitle="Create a private room and battle online." orderNumber="02" />
         </section>
         <p className={styles.footer}>10 × 10 GRID &nbsp; · &nbsp; FIVE SHIPS &nbsp; · &nbsp; ALL STRATEGY</p>
       </div>

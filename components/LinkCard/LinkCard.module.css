@@ -1,12 +1,70 @@
-.mode { display: flex; align-items: flex-start; gap: 18px; min-height: 180px; padding: 26px; border: 1px solid #536e65; border-radius: 16px; background: #1d383b; color: #f9f6ec; text-decoration: none; transition: transform 150ms, border-color 150ms; }
-.mode:hover { transform: translateY(-4px); border-color: #e5b47c; }
-.light { border-color: #f5f2e9; background: #f5f2e9; color: #243f3d; }
-.number { display: grid; width: 44px; height: 44px; flex-shrink: 0; place-items: center; border-radius: 12px; background: #34574c; color: #e5b47c; font-family: Georgia, serif; font-weight: 700; }
-.light .number { background: #e9dcc8; color: #8d5c37; }
-.content { display: grid; gap: 10px; }
-.label { color: #d6aa73; font-size: 9px; font-weight: 800; letter-spacing: .15em; }
-.light .label { color: #a76e45; }
-.content strong { font-family: Georgia, serif; font-size: 25px; }
-.content > span:last-child { color: #b7cfc2; font-size: 13px; line-height: 1.5; }
-.light .content > span:last-child { color: #61776c; }
-@media (max-width: 640px) { .mode { min-height: 150px; } }
+.mode {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  min-height: 180px;
+  padding: 26px;
+  border: 1px solid #536e65;
+  border-radius: 16px;
+  background: #1d383b;
+  color: #f9f6ec;
+  text-decoration: none;
+  transition:
+    transform 150ms,
+    border-color 150ms;
+}
+.mode:hover {
+  transform: translateY(-4px);
+  border-color: #e5b47c;
+}
+.light {
+  border-color: #f5f2e9;
+  background: #f5f2e9;
+  color: #243f3d;
+}
+.number {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 12px;
+  background: #34574c;
+  color: #e5b47c;
+  font-family: Georgia, serif;
+  font-weight: 700;
+}
+.light .number {
+  background: #e9dcc8;
+  color: #8d5c37;
+}
+.content {
+  display: grid;
+  gap: 10px;
+}
+.label {
+  color: #d6aa73;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+}
+.light .label {
+  color: #a76e45;
+}
+.content strong {
+  font-family: Georgia, serif;
+  font-size: 25px;
+}
+.content > span:last-child {
+  color: #b7cfc2;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.light .content > span:last-child {
+  color: #61776c;
+}
+@media (max-width: 640px) {
+  .mode {
+    min-height: 150px;
+  }
+}

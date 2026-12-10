@@ -16,6 +16,8 @@ export default function InstructionsPage() {
         <p>Once your fleet is ready, start the battle. Choose a square in enemy waters to fire. A cross marks a hit and a dot marks a miss. You and the CPU take one shot each per turn.</p>
         <h2>3. Sink the fleet</h2>
         <p>Hit every square of a ship to sink it. The first player to sink all five opposing ships wins. Start a new game to play again.</p>
+        <h2>Play online</h2>
+        <p>Create a private room and share the invite link with a friend. Confirm your fleet when it is ready; the battle starts once both players have confirmed. After the battle, both players can agree to a rematch.</p>
         <Link className={styles.button} href="/single">Play solo <FontAwesomeIcon icon={faArrowRight} aria-hidden="true" /></Link>
       </article>
     </main>

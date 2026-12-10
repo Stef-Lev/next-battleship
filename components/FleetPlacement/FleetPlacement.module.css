@@ -1,17 +1,71 @@
-.fleet { display: grid; gap: 14px; margin: 20px 0 0; padding: 0; list-style: none; }
-.item { min-width: 0; }
-.label { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 5px; font-size: 11px; }
-.label span { color: #afc4b8; font-size: 10px; }
-.shipButton, .placeholder { display: block; padding: 4px; border: 1px solid transparent; border-radius: 6px; background: transparent; }
-.shipButton { cursor: grab; touch-action: none; }
-.shipButton:hover, .shipButton[aria-pressed="true"] { border-color: #e5b47c; background: #294741; }
-.shipButton:active { cursor: grabbing; }
-.shipButton svg, .placeholder svg { display: block; width: 100%; height: 100%; }
-.dragging { opacity: .3; }
-.placeholder { cursor: pointer; }
-.placeholder svg { opacity: .25; }
-.placeholder:hover, .placeholder:focus-visible, .over { border-color: #e5b47c; background: #294741; }
-.over svg { opacity: .6; }
+.fleet {
+  display: grid;
+  gap: 14px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.item {
+  min-width: 0;
+}
+.label {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 5px;
+  font-size: 11px;
+}
+.label span {
+  color: #afc4b8;
+  font-size: 10px;
+}
+.shipButton,
+.placeholder {
+  display: block;
+  padding: 4px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+}
+.shipButton {
+  cursor: grab;
+  touch-action: none;
+}
+.shipButton:hover,
+.shipButton[aria-pressed="true"] {
+  border-color: #e5b47c;
+  background: #294741;
+}
+.shipButton:active {
+  cursor: grabbing;
+}
+.shipButton svg,
+.placeholder svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.dragging {
+  opacity: 0.3;
+}
+.placeholder {
+  cursor: pointer;
+}
+.placeholder svg {
+  opacity: 0.25;
+}
+.placeholder:hover,
+.placeholder:focus-visible,
+.over {
+  border-color: #e5b47c;
+  background: #294741;
+}
+.over svg {
+  opacity: 0.6;
+}
 @media (max-width: 640px) {
-  .fleet { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .fleet {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
 }
