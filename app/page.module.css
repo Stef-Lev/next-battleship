@@ -1,44 +1,17 @@
-.page {
-  display: grid;
-  min-height: 100vh;
-  place-items: center;
-  padding: 2rem;
-}
-
-.card {
-  width: min(100%, 42rem);
-  padding: clamp(2rem, 8vw, 5rem);
-  border: 1px solid #31516a;
-  border-radius: 1rem;
-  background: #102c40;
-  box-shadow: 0 2rem 5rem rgb(0 0 0 / 20%);
-}
-
-.eyebrow {
-  margin: 0 0 1.25rem;
-  color: #72d6cf;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-}
-
-.card h1 {
-  margin: 0;
-  font-size: clamp(2.5rem, 8vw, 4.5rem);
-  letter-spacing: -0.06em;
-  line-height: 1;
-}
-
-.description {
-  max-width: 32rem;
-  margin: 1.5rem 0 0;
-  color: #c1d5df;
-  font-size: 1.125rem;
-  line-height: 1.7;
-}
-
-.status {
-  margin: 2rem 0 0;
-  color: #72d6cf;
-  font-size: 0.875rem;
-}
+.page { min-height: 100vh; padding: clamp(20px, 5vw, 60px); background: radial-gradient(ellipse at 20% 5%, #315c53, transparent 46%), #101f28; }
+.shell { max-width: 1080px; margin: auto; }
+.header { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #f9f6ec; font-size: 15px; font-weight: 800; letter-spacing: .12em; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand small { display: block; margin-top: 4px; color: #9ab5aa; font-size: 9px; letter-spacing: .16em; }
+.logo { width: 42px; height: 42px; flex-shrink: 0; }
+.instructionsLink { display: inline-flex; height: 42px; align-items: center; gap: 8px; padding: 0 12px; border: 1px solid #607c72; border-radius: 9px; color: #e4efea; font-size: 12px; font-weight: 700; letter-spacing: 0; text-decoration: none; white-space: nowrap; }
+.instructionsLink:hover { border-color: #e5b47c; color: #fffaf0; }
+.instructionsLink svg { width: 16px; height: 16px; }
+.intro { padding: clamp(48px, 9vh, 92px) 0 34px; }
+.eyebrow { color: #dbb181; font-size: 11px; font-weight: 800; letter-spacing: .18em; }
+.intro h1 { margin: 15px 0; color: #fffaf0; font-family: Georgia, serif; font-size: clamp(54px, 8vw, 92px); line-height: .99; letter-spacing: -.05em; }
+.intro h1 em { color: #e5b47c; font-weight: 400; }
+.intro > p:last-child { max-width: 500px; color: #b7cfc2; font-size: 17px; line-height: 1.6; }
+.modes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.footer { margin-top: 45px; color: #83a196; font-size: 9px; font-weight: 800; letter-spacing: .15em; }
+@media (max-width: 640px) { .modes { grid-template-columns: 1fr; } .instructionsLink { height: 36px; font-size: 11px; } }

@@ -3,24 +3,24 @@
 ## Game rules and shared model
 
 - [ ] Define typed board, ship, placement, shot, player, and game-state models.
-- [ ] Implement the classic 10 × 10 grid and fleet: carrier (5), battleship (4), cruiser (3), submarine (3), and destroyer (2).
-- [ ] Implement ship placement validation, including bounds, overlap, and the agreed adjacency rule.
-- [ ] Implement shot resolution, hit/miss tracking, sunk-ship detection, turn changes, and win conditions.
-- [ ] Keep the rules engine independent of React and Socket.IO; cover it with focused unit tests.
+- [x] Implement the classic 10 × 10 grid and fleet: carrier (5), battleship (4), cruiser (3), submarine (3), and destroyer (2).
+- [x] Implement ship placement validation, including bounds, overlap, and the agreed adjacency rule.
+- [x] Implement shot resolution, hit/miss tracking, sunk-ship detection, turn changes, and win conditions.
+- [x] Keep the rules engine independent of React and Socket.IO; cover it with focused unit tests.
 
 ## User experience
 
 - [ ] Create the landing page and navigation for solo and multiplayer modes.
 - [ ] Build responsive fleet placement and opposing-board views with clear ship, hit, miss, and sunk states.
-- [ ] Add ship orientation controls, placement feedback, and a way to confirm or reset a fleet.
-- [ ] Show turn status, remaining ships, shot history, and game-over/rematch actions accessibly.
-- [ ] Add instructions and explain the rules and controls.
+- [x] Add ship orientation controls, placement feedback, and a way to confirm or reset a fleet.
+- [x] Show turn status, remaining ships, shot history, and game-over/rematch actions accessibly.
+- [x] Add instructions and explain the rules and controls.
 
 ## Solo play against CPU
 
-- [ ] Add a solo setup flow and CPU match lifecycle.
-- [ ] Implement legal random CPU fleet placement without revealing the opponent's ships.
-- [ ] Implement CPU targeting that avoids repeated shots and responds to hits.
+- [x] Add a solo setup flow and CPU match lifecycle.
+- [x] Implement legal random CPU fleet placement without revealing the opponent's ships during play.
+- [x] Implement CPU targeting that avoids repeated shots and responds to hits.
 - [ ] Test CPU placement, targeting, turn order, and end-of-game behavior.
 
 ## Online multiplayer
