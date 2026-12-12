@@ -29,8 +29,11 @@ test("rooms validate fleets and keep opponents' unsunk ships private", () => {
     rooms.act(host.roomId, host.player, "a", { type: "shot", position: { row: 0, col } });
     const enemy = rooms.state(host.roomId, host.player, "a").opponent;
     assert.equal(enemy.ships.length, col === 4 ? 1 : 0);
-    rooms.act(host.roomId, guest.player, "b", { type: "shot", position: { row: 9, col } });
   }
+  assert.throws(() => rooms.act(host.roomId, guest.player, "b", { type: "shot", position: { row: 9, col: 0 } }), /not your turn/);
+  rooms.act(host.roomId, host.player, "a", { type: "shot", position: { row: 1, col: 0 } });
+  assert.throws(() => rooms.act(host.roomId, host.player, "a", { type: "shot", position: { row: 1, col: 1 } }), /not your turn/);
+  rooms.act(host.roomId, guest.player, "b", { type: "shot", position: { row: 9, col: 0 } });
   assert.equal(rooms.state(host.roomId, host.player, "a").opponent.ships[0].name, "Carrier");
   assert.throws(() => rooms.act(host.roomId, host.player, "a", { type: "shot", position: { row: 0, col: 0 } }), /untried/);
 });
@@ -58,10 +61,7 @@ test("a completed game requires both players to agree to a rematch", () => {
   rooms.act(host.roomId, host.player, "a", { type: "ready", ships });
   rooms.act(host.roomId, guest.player, "b", { type: "ready", ships });
   const targets = ships.flatMap((ship) => Array.from({ length: ship.length }, (_, col) => ({ row: ship.start.row, col })));
-  targets.forEach((position, index) => {
-    rooms.act(host.roomId, host.player, "a", { type: "shot", position });
-    if (index < targets.length - 1) rooms.act(host.roomId, guest.player, "b", { type: "shot", position: { row: 1 + 2 * Math.floor(index / 10), col: index % 10 } });
-  });
+  targets.forEach((position) => rooms.act(host.roomId, host.player, "a", { type: "shot", position }));
   assert.equal(rooms.state(host.roomId, host.player, "a").winner, 0);
   rooms.act(host.roomId, host.player, "a", { type: "rematch" });
   assert.equal(rooms.state(host.roomId, guest.player, "b").phase, "finished");

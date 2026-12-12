@@ -1,6 +1,7 @@
 .boardFrame {
   width: 100%;
   max-width: 520px;
+  margin-inline: auto;
 }
 .columnLabels {
   display: grid;
@@ -65,21 +66,21 @@
 }
 .hit {
   background: rgb(0 0 0 / 14%);
-  color: #ffbd91;
-  text-shadow: 0 0 4px #542a20;
-  font-weight: 800;
+  color: #e5322d;
 }
-.miss {
-  background: #1d5668;
-  color: #e0f0eb;
-}
-.miss span {
-  width: 32%;
-  max-width: 12px;
+.hit span {
+  width: 42%;
+  max-width: 16px;
   aspect-ratio: 1;
   border-radius: 50%;
   background: currentColor;
+  box-shadow: 0 0 6px #e5322d99;
   font-size: 0;
+}
+.miss {
+  background: #1d5668;
+  color: #fff;
+  font-weight: 800;
 }
 .valid {
   background: #a4d5a077;

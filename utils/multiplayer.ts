@@ -167,7 +167,7 @@ export class RoomStore {
       room.phase = "finished";
       room.winner = player;
       room.turn = null;
-    } else {
+    } else if (!shot.hit) {
       room.turn = player === 0 ? 1 : 0;
     }
   }

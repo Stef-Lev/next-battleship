@@ -60,7 +60,7 @@ function BoardCell({ position, board, reveal, disabled, onSelect, placement, pre
     <button ref={setNodeRef} type="button" className={`${styles.cell} ${shot?.hit ? styles.hit : shot ? styles.miss : ""} ${isPreview ? preview?.valid ? styles.valid : styles.invalid : ""}`}
       disabled={disabled || !!shot} onClick={() => onSelect?.(position)}
       aria-label={`${coordinate(position)}${shot ? shot.hit ? ", hit" : ", miss" : ""}${ship ? `, ${ship.name}${isSunk(ship, board.shots) ? ", sunk" : ""}` : ""}`}>
-      {shot && <span aria-hidden="true">{shot.hit ? "×" : "•"}</span>}
+      {shot && <span aria-hidden="true">{shot.hit ? "•" : "×"}</span>}
     </button>
   );
 }

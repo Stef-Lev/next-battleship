@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { DndContext, DragOverlay, PointerSensor, pointerWithin, useSensor, useSensors, type DragEndEvent, type DragOverEvent, type DragStartEvent } from "@dnd-kit/core";
-import { faArrowRight, faRotate } from "@fortawesome/free-solid-svg-icons";
+import { faArrowRight, faArrowRotateLeft, faRotate, faShuffle } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { canPlace, cells, coordinate, FLEET, placeFleetShip, randomFleet, SIZE, type Orientation, type Position, type Ship } from "../../utils/battleship";
 import BoardPanel from "../BoardPanel/BoardPanel";
@@ -15,6 +15,7 @@ type Props = {
   ships: Ship[];
   onChange: (ships: Ship[]) => void;
   onReady: () => void;
+  onReset: () => void;
   readyLabel: string;
   readyDisabled?: boolean;
 };
@@ -27,9 +28,8 @@ function dropPosition(event: Pick<DragEndEvent, "over"> | Pick<DragOverEvent, "o
   return { row: position.row, col: position.col };
 }
 
-export default function FleetSetup({ ships, onChange, onReady, readyLabel, readyDisabled = false }: Props) {
+export default function FleetSetup({ ships, onChange, onReady, onReset, readyLabel, readyDisabled = false }: Props) {
   const [orientation, setOrientation] = useState<Orientation>("horizontal");
-  const [message, setMessage] = useState("");
   const [selectedName, setSelectedName] = useState<string | null>(FLEET[0].name);
   const [draggedName, setDraggedName] = useState<string | null>(null);
   const [hovered, setHovered] = useState<Position | null>(null);
@@ -66,26 +66,22 @@ export default function FleetSetup({ ships, onChange, onReady, readyLabel, ready
     if (!spec) return;
     const next = placeFleetShip(ships, { ...spec, start: position, orientation });
     if (!next) {
-      setMessage("That ship does not fit there. Try another square or rotate it.");
       return;
     }
     onChange(next);
     setSelectedName(name);
-    setMessage("");
   }
 
   function selectShip(name: string) {
     setSelectedName(name);
     const placed = ships.find((ship) => ship.name === name);
     if (placed) setOrientation(placed.orientation);
-    setMessage("");
   }
 
   function returnShip(name: string) {
     onChange(ships.filter((ship) => ship.name !== name));
     setSelectedName(name);
     setOrientation("horizontal");
-    setMessage("");
   }
 
   function rotateShip() {
@@ -95,13 +91,11 @@ export default function FleetSetup({ ships, onChange, onReady, readyLabel, ready
     if (placed) {
       const next = placeFleetShip(ships, { ...placed, orientation: nextOrientation });
       if (!next) {
-        setMessage("That ship cannot rotate here. Move it to an open area first.");
         return;
       }
       onChange(next);
     }
     setOrientation(nextOrientation);
-    setMessage("");
   }
 
   function beginDrag(event: DragStartEvent) {
@@ -132,20 +126,23 @@ export default function FleetSetup({ ships, onChange, onReady, readyLabel, ready
       returnShip(name);
     } else if (position) {
       placeShip(name, dragStartPosition(position));
-    } else {
-      setMessage("Drop the ship on your board or its fleet slot.");
     }
   }
 
-  const selectedPlaced = ships.some((ship) => ship.name === selectedName);
-  const status = selectedShip ? selectedPlaced ? `${selectedShip.name} selected. Drag it to move or rotate it.` : `Place your ${selectedShip.name} (${selectedShip.length} squares).` : "Select a ship to move it, or start the battle.";
-
   return <>
-    <p className={styles.status} aria-live="polite">{status} {message && <span className={styles.error}>{message}</span>}</p>
     <div className={styles.controls}>
-      <button className={`${styles.secondary} ${styles.rotateButton}`} type="button" disabled={!selectedShip} onClick={rotateShip}>Rotate {selectedShip?.name ?? "ship"} ({orientation}) <FontAwesomeIcon icon={faRotate} aria-hidden="true" /></button>
-      <button className={styles.secondary} type="button" onClick={() => { onChange(randomFleet()); setSelectedName(null); setMessage(""); }}>Random fleet</button>
-      <button className={styles.primary} type="button" disabled={ships.length !== FLEET.length || readyDisabled} onClick={onReady}>{readyLabel} <FontAwesomeIcon icon={faArrowRight} aria-hidden="true" /></button>
+      <button className={`${styles.secondary} ${styles.rotateButton}`} type="button" disabled={!selectedShip} onClick={rotateShip} aria-label={`Rotate ${selectedShip?.name ?? "ship"} (${orientation})`} title="Rotate">
+        <span className={styles.buttonText}>Rotate {selectedShip?.name ?? "ship"} ({orientation})</span> <FontAwesomeIcon icon={faRotate} aria-hidden="true" />
+      </button>
+      <button className={styles.secondary} type="button" onClick={() => { onChange(randomFleet()); setSelectedName(null); }} aria-label="Random fleet" title="Random fleet">
+        <span className={styles.buttonText}>Random fleet</span><FontAwesomeIcon icon={faShuffle} aria-hidden="true" />
+      </button>
+      <button className={styles.secondary} type="button" onClick={onReset} aria-label="Reset fleet" title="Reset fleet">
+        <span className={styles.buttonText}>Reset fleet</span><FontAwesomeIcon icon={faArrowRotateLeft} aria-hidden="true" />
+      </button>
+      <button className={styles.primary} type="button" disabled={ships.length !== FLEET.length || readyDisabled} onClick={onReady} aria-label={readyLabel} title={readyLabel}>
+        <span className={styles.buttonText}>{readyLabel}</span> <FontAwesomeIcon icon={faArrowRight} aria-hidden="true" />
+      </button>
     </div>
     <DndContext id="fleet-placement" sensors={sensors} collisionDetection={pointerWithin}
       accessibility={{
@@ -172,9 +169,9 @@ export default function FleetSetup({ ships, onChange, onReady, readyLabel, ready
         },
       }}
       onDragStart={beginDrag} onDragOver={(event) => setHovered(dropPosition(event))}
-      onDragEnd={finishDrag} onDragCancel={() => { setDraggedName(null); setHovered(null); setMessage("Ship placement cancelled."); }}>
+      onDragEnd={finishDrag} onDragCancel={() => { setDraggedName(null); setHovered(null); }}>
       <div className={`${styles.boards} ${styles.setupBoards}`}>
-        <BoardPanel eyebrow="PLACE YOUR SHIPS" title="Your waters" status={`${ships.length} / 5 placed`}>
+        <BoardPanel compact eyebrow="PLACE YOUR SHIPS" title="Your waters" status={`${ships.length} / 5 placed`}>
           <SeaBoard board={{ ships, shots: [] }} reveal disabled={!selectedShip} placement preview={preview}
             selectedShip={selectedName} onSelectShip={selectShip} boardRef={boardRef}
             onSelect={(position) => { if (selectedShip) placeShip(selectedShip.name, position); }} label="Your waters" />
@@ -182,7 +179,6 @@ export default function FleetSetup({ ships, onChange, onReady, readyLabel, ready
         <aside className={`${styles.sidebar} ${styles.placementSidebar}`}>
           <p className={styles.eyebrow}>YOUR FLEET</p><h2>Five ships.</h2>
           <FleetPlacement ships={ships} selected={selectedName} dragged={draggedName} cellSize={cellSize} onSelect={selectShip} onReturn={returnShip} />
-          <p className={styles.hint}>Drag a ship onto the board, move it, or return it to its fleet slot. Select a ship and use Rotate to turn it, or select a square to place it. Ships may touch, but cannot overlap.</p>
         </aside>
       </div>
       <DragOverlay dropAnimation={null}

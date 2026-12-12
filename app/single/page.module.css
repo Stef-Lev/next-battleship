@@ -80,6 +80,12 @@
   font-weight: 700;
   cursor: pointer;
 }
+.controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
 .rotateButton {
   flex: 0 0 240px;
   max-width: 100%;
@@ -108,8 +114,12 @@
   display: flex;
   align-items: flex-start;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 18px;
   margin-top: 20px;
+}
+.stage {
+  position: relative;
 }
 .setupBoards {
   align-items: stretch;
@@ -128,27 +138,6 @@
   font-family: Georgia, serif;
   font-size: 24px;
 }
-.history {
-  margin: 20px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.muted,
-.hint {
-  color: #afc4b8;
-}
-.history li {
-  padding: 8px 0;
-  border-bottom: 1px solid #ffffff18;
-  color: #dce8df;
-  font-size: 12px;
-}
-.hint,
-.muted {
-  margin: 20px 0 0;
-  font-size: 12px;
-  line-height: 1.6;
-}
 .dragPreview {
   width: 100%;
   height: 100%;
@@ -161,8 +150,66 @@
   height: 100%;
 }
 @media (max-width: 640px) {
+  .boards[data-view] {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 0;
+    overflow: hidden;
+  }
+  .boards[data-view] > * {
+    flex: 0 0 100%;
+    transition: transform 600ms cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  .boards[data-view="own"] > * {
+    transform: translateX(-100%);
+  }
+  .page {
+    padding: 10px 12px;
+  }
   .heading {
     align-items: flex-start;
+    margin-top: 10px;
+  }
+  .eyebrow {
+    margin-bottom: 4px;
+    font-size: 8px;
+  }
+  .heading h1 {
+    font-size: 28px;
+  }
+  .controls {
+    flex-wrap: nowrap;
+    gap: 6px;
+    margin: 10px 0;
+  }
+  .controls .secondary,
+  .controls .primary {
+    display: grid;
+    min-height: 36px;
+    flex: 1 1 0;
+    padding: 0;
+    place-items: center;
+  }
+  .rotateButton {
+    flex: 1 1 0;
+  }
+  .buttonText {
+    display: none;
+  }
+  .controls svg {
+    width: 16px;
+    height: 16px;
+  }
+  .boards {
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .sidebar.placementSidebar {
+    padding: 10px;
+  }
+  .placementSidebar .eyebrow,
+  .placementSidebar h2 {
+    display: none;
   }
   .sidebar {
     flex-basis: 100%;

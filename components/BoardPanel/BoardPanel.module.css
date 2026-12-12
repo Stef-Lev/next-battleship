@@ -1,5 +1,6 @@
 .panel {
   flex: 1 1 350px;
+  max-width: 600px;
   min-width: 0;
   padding: clamp(16px, 2vw, 24px);
   border: 1px solid #536e65;
@@ -34,5 +35,11 @@
 @media (max-width: 640px) {
   .panel {
     flex-basis: 100%;
+  }
+  .compact {
+    padding: 10px;
+  }
+  .compact .header {
+    display: none;
   }
 }

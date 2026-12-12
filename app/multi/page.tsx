@@ -10,7 +10,9 @@ import BoardPanel from "../../components/BoardPanel/BoardPanel";
 import FleetSetup from "../../components/FleetSetup/FleetSetup";
 import SeaBoard from "../../components/SeaBoard/SeaBoard";
 import useGameAudio from "../../hooks/useGameAudio";
-import { coordinate, FLEET, isSunk, type Position, type Ship } from "../../utils/battleship";
+import GameResult from "../../components/GameResult/GameResult";
+import useDelayedValue from "../../hooks/useDelayedValue";
+import { FLEET, isSunk, type Position, type Ship } from "../../utils/battleship";
 import type { Credentials, RoomAction, RoomState } from "../../utils/multiplayer";
 import type { ClientEvents, ServerEvents } from "../../utils/socket-events";
 import styles from "../single/page.module.css";
@@ -176,7 +178,9 @@ export default function MultiplayerPage() {
           : room?.phase === "setup" ? ownPlayer?.ready ? "Fleet ready. Waiting for your opponent." : "Place your fleet and confirm when ready."
             : room?.phase === "finished" ? room.winner === seat?.player ? "Victory! You sank the enemy fleet." : "Your fleet was sunk. Better luck next time."
               : room?.turn === seat?.player ? "Your turn. Choose a square on the enemy board." : "Your opponent is choosing a target…";
-  const lastShot = room?.lastShot;
+
+  const ownTurnView = room?.phase === "finished" ? room.winner !== seat?.player : room?.turn !== seat?.player;
+  const view = useDelayedValue(ownTurnView ? "own" : "enemy", 1100);
 
   return (
     <main className={styles.page} onClick={startMusic}>
@@ -212,34 +216,35 @@ export default function MultiplayerPage() {
         </section> : <>
           <div className={styles.heading}>
             <div><p className={styles.eyebrow}>ONLINE BATTLE</p><h1>{setup ? <>Ready your <em>fleet.</em></> : <>Make your <em>move.</em></>}</h1></div>
-            {canPlace && <button className={styles.secondary} type="button" onClick={() => { setShips([]); setSetupKey((key) => key + 1); }}>Reset fleet</button>}
           </div>
           <div className={multi.roomBar}>
             <div><strong>{ownPlayer?.name} (you)</strong> <span>vs</span> <strong>{opponent?.name ?? "Waiting for player"}</strong></div>
             <div className={multi.invite}><label htmlFor="invite-link">INVITE LINK</label><div><input id="invite-link" readOnly value={`${origin}/multi?room=${room.id}`} onFocus={(event) => event.currentTarget.select()} /><button className={styles.secondary} type="button" onClick={() => void copyInvite()}><FontAwesomeIcon icon={faCopy} aria-hidden="true" /> {copied ? "Copied" : "Copy"}</button></div></div>
           </div>
-          <p className={styles.status} aria-live="polite">{status}</p>
+          {!setup && <p className={styles.status} aria-live="polite">{status}</p>}
           {error && <p className={styles.error} role="alert">{error}</p>}
           {canPlace ? <FleetSetup key={setupKey} ships={ships} onChange={setShips}
+            onReset={() => { setShips([]); setSetupKey((key) => key + 1); }}
             onReady={() => void act({ type: "ready", ships })} readyLabel="Confirm fleet" readyDisabled={!connected || !sessionReady || busy} /> : <>
-            <div className={styles.boards}>
-              {!setup && <BoardPanel eyebrow="YOUR TARGET" title="Enemy waters" status={`${FLEET.length - room.opponent.ships.length} ships left`}>
-                <SeaBoard board={room.opponent} reveal={false} highlightSunk
-                  disabled={!canPlay || room.phase !== "playing" || room.turn !== seat.player}
-                  onSelect={(position: Position) => void act({ type: "shot", position })} label="Enemy waters" />
-              </BoardPanel>}
-              <BoardPanel eyebrow={setup ? "FLEET READY" : "DEFEND YOUR FLEET"} title="Your waters"
-                status={`${room.own.ships.filter((ship) => !isSunk(ship, room.own.shots)).length} ships left`}>
-                <SeaBoard board={room.own} reveal disabled label="Your waters" />
-              </BoardPanel>
-              <aside className={styles.sidebar}>
-                <p className={styles.eyebrow}>CAPTAIN’S LOG</p><h2>Battle status.</h2>
-                <p className={styles.muted}>{lastShot ? `${lastShot.player === seat.player ? "You" : opponent?.name ?? "Opponent"}: ${coordinate(lastShot.position)} — ${lastShot.sunk ? `sank ${lastShot.sunk}` : lastShot.hit ? "hit" : "miss"}` : "Shots will appear here."}</p>
-                {room.phase === "finished" && <button className={styles.primary} type="button" disabled={!canPlay || room.rematch[seat.player]} onClick={() => void act({ type: "rematch" })}>
-                  {room.rematch[seat.player] ? "Waiting for rematch" : room.rematch[seat.player === 0 ? 1 : 0] ? "Accept rematch" : "Request rematch"}
-                </button>}
-              </aside>
+            <div className={styles.stage}>
+              <div className={styles.boards} data-view={setup ? undefined : view}>
+                {!setup && <BoardPanel eyebrow="YOUR TARGET" title="Enemy waters" status={`${FLEET.length - room.opponent.ships.length} ships left`}>
+                  <SeaBoard board={room.opponent} reveal={false} highlightSunk
+                    disabled={!canPlay || room.phase !== "playing" || room.turn !== seat.player}
+                    onSelect={(position: Position) => void act({ type: "shot", position })} label="Enemy waters" />
+                </BoardPanel>}
+                <BoardPanel eyebrow={setup ? "FLEET READY" : "DEFEND YOUR FLEET"} title="Your waters"
+                  status={`${room.own.ships.filter((ship) => !isSunk(ship, room.own.shots)).length} ships left`}>
+                  <SeaBoard board={room.own} reveal disabled label="Your waters" />
+                </BoardPanel>
+              </div>
+              {room.phase === "finished" && <GameResult outcome={room.winner === seat.player ? "win" : "lose"} />}
             </div>
+            {room.phase === "finished" && <aside className={styles.sidebar}>
+              <button className={styles.primary} type="button" disabled={!canPlay || room.rematch[seat.player]} onClick={() => void act({ type: "rematch" })}>
+                {room.rematch[seat.player] ? "Waiting for rematch" : room.rematch[seat.player === 0 ? 1 : 0] ? "Accept rematch" : "Request rematch"}
+              </button>
+            </aside>}
           </>}
         </>}
       </div>

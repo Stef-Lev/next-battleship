@@ -65,6 +65,21 @@
 }
 @media (max-width: 640px) {
   .mode {
-    min-height: 150px;
+    min-height: clamp(92px, 14vh, 130px);
+    padding: clamp(14px, 3.5vw, 20px);
+  }
+  .number {
+    width: 38px;
+    height: 38px;
+  }
+  .content {
+    gap: 5px;
+  }
+  .content strong {
+    font-size: 21px;
+  }
+  .content > span:last-child {
+    font-size: 11px;
+    line-height: 1.35;
   }
 }

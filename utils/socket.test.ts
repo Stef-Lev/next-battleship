@@ -45,8 +45,8 @@ test("socket rooms send private state and enforce turn order", async (t) => {
   assert.deepEqual(received.opponent.ships, []);
   assert.equal((await bob.timeout(5000).emitWithAck("room:action", { type: "shot", position: { row: 0, col: 0 } })).ok, false);
   const update = new Promise<Parameters<ServerEvents["room:state"]>[0]>((resolve) => bob.once("room:state", resolve));
-  assert.ok((await alice.timeout(5000).emitWithAck("room:action", { type: "shot", position: { row: 0, col: 0 } })).ok);
-  assert.deepEqual((await update).own.shots, [{ row: 0, col: 0, hit: true }]);
+  assert.ok((await alice.timeout(5000).emitWithAck("room:action", { type: "shot", position: { row: 1, col: 5 } })).ok);
+  assert.deepEqual((await update).own.shots, [{ row: 1, col: 5, hit: false }]);
 
   const replacement = await connect();
   const disconnected = new Promise<void>((resolve) => bob.once("disconnect", () => resolve()));
@@ -54,7 +54,7 @@ test("socket rooms send private state and enforce turn order", async (t) => {
   const resumed = await replacement.timeout(5000).emitWithAck("room:join", { roomId: created.value.roomId, token: joined.value.token });
   assert.ok(resumed.ok);
   const restored = await resumedState;
-  assert.deepEqual(restored.own.shots, [{ row: 0, col: 0, hit: true }]);
+  assert.deepEqual(restored.own.shots, [{ row: 1, col: 5, hit: false }]);
   assert.deepEqual(restored.opponent.ships, []);
   await disconnected;
   assert.equal(bob.connected, false);
